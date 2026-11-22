@@ -6,12 +6,12 @@
 # all work without it, and the interface already handles its absence.
 FROM python:3.13-slim
 
-# MANAKSETU_MODEL_CACHE keeps the embedding model inside the image, so a cold
+# AXIOMORA_MODEL_CACHE keeps the embedding model inside the image, so a cold
 # start does not re-download 225 MB.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     ENABLE_LLM_EXPLANATIONS=false \
-    MANAKSETU_MODEL_CACHE=/app/.model-cache
+    AXIOMORA_MODEL_CACHE=/app/.model-cache
 
 # tesseract: OCR for scanned tender pages. libgl/libglib: pdfplumber's imaging path.
 RUN apt-get update && apt-get install --no-install-recommends -y \

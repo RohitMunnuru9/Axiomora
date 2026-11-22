@@ -1,5 +1,5 @@
 <#
-    Publish ManakSetu on one public HTTPS address, and keep it there.
+    Publish Axiomora on one public HTTPS address, and keep it there.
 
     Only the dashboard (port 3000) is tunnelled. The analysis API is reached
     through it, because next.config.mjs proxies /api/* to localhost:8000. One
@@ -19,7 +19,7 @@
 
         .\go-public.ps1 -Ngrok <domain>       ngrok with your reserved free
                                               static domain, e.g.
-                                              -Ngrok manaksetu.ngrok-free.dev
+                                              -Ngrok axiomora.ngrok-free.dev
                                               The address NEVER changes, which
                                               is what you want if the link is
                                               printed or shared in advance.
@@ -86,7 +86,7 @@ $script:Proc = $null
 $script:Url  = $null
 
 function Start-Ngrok {
-    $log = Join-Path $env:TEMP "manaksetu-ngrok.log"
+    $log = Join-Path $env:TEMP "axiomora-ngrok.log"
     Remove-Item $log -ErrorAction SilentlyContinue
     $args = @("http", "$Port", "--domain", $Ngrok, "--log", "stdout", "--log-format", "logfmt")
     $script:Proc = Start-Process -FilePath $ngrokExe -ArgumentList $args `
@@ -102,7 +102,7 @@ function Start-Quick {
     # old address was read back out -- so a rebuilt tunnel was reported as
     # "restored at the same address" while its real address had changed, and
     # the supervisor then health-checked a URL that no longer existed.
-    $log = Join-Path $env:TEMP ("manaksetu-tunnel-{0}-{1}.log" -f $Port, [guid]::NewGuid().ToString("N").Substring(0, 8))
+    $log = Join-Path $env:TEMP ("axiomora-tunnel-{0}-{1}.log" -f $Port, [guid]::NewGuid().ToString("N").Substring(0, 8))
     $script:Proc = Start-Process -FilePath $cloudflared `
         -ArgumentList "tunnel","--url","http://localhost:$Port","--no-autoupdate" `
         -RedirectStandardError $log -WindowStyle Hidden -PassThru

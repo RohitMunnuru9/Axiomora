@@ -23,9 +23,9 @@ MIN_SECRET_LENGTH = 32
 
 
 class Settings(BaseSettings):
-    app_name: str = "ManakSetu AI API"
+    app_name: str = "Axiomora API"
     environment: str = "development"
-    database_url: str = "sqlite:///./manaksetu.db"
+    database_url: str = "sqlite:///./axiomora.db"
     # No default. Development generates an ephemeral secret at startup; any
     # other environment must supply a real one or the application refuses to run.
     jwt_secret: str | None = None
@@ -38,8 +38,8 @@ class Settings(BaseSettings):
     # not known ahead of time. This matches the project's own deployments
     # only -- it is a suffix rule, not a wildcard onto the whole internet.
     cors_origin_regex: str = r"https://[a-z0-9-]+\.vercel\.app"
-    demo_user_email: str = "officer@manaksetu.gov.in"
-    demo_user_password: str = "ManakSetu@2026"
+    demo_user_email: str = "officer@axiomora.gov.in"
+    demo_user_password: str = "Axiomora@2026"
     # Demonstration accounts are seeded only when this is true. It defaults to
     # true so a local checkout works immediately, and must be turned off for any
     # shared deployment.

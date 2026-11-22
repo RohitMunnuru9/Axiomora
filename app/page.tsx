@@ -107,18 +107,18 @@ const MORE_DESC: Record<string, string> = {
   audit: "moreHis",
 };
 
-const DEMO_OFFICER = { email: "officer@manaksetu.gov.in", password: "ManakSetu@2026" };
-const DEMO_SUPPLIER = { email: "supplier@example.in", password: "ManakSetu@2026" };
+const DEMO_OFFICER = { email: "officer@axiomora.gov.in", password: "Axiomora@2026" };
+const DEMO_SUPPLIER = { email: "supplier@example.in", password: "Axiomora@2026" };
 
 // Every role the demonstration can sign in as. The standards expert matters:
 // it is the only one that may promote a record to verified, and a two-way
 // toggle left that workflow unreachable from the interface.
 const DEMO_ROLES = [
-  { email: "officer@manaksetu.gov.in", name: "Ananya Rao", role: "procurement_officer", blurb: "Analyses tenders, approves results, exports reports." },
-  { email: "expert@manaksetu.gov.in", name: "Dr Meera Iyer", role: "standards_expert", blurb: "The only role that can confirm a record against the official BIS entry." },
+  { email: "officer@axiomora.gov.in", name: "Ananya Rao", role: "procurement_officer", blurb: "Analyses tenders, approves results, exports reports." },
+  { email: "expert@axiomora.gov.in", name: "Dr Meera Iyer", role: "standards_expert", blurb: "The only role that can confirm a record against the official BIS entry." },
   { email: "supplier@example.in", name: "Vikram Shetty", role: "supplier", blurb: "Restricted. Review, export and history are refused by the API." },
 ];
-const DEMO_PASSWORD = "ManakSetu@2026";
+const DEMO_PASSWORD = "Axiomora@2026";
 
 
 /* ---------------------------------------------------------------------
@@ -1110,7 +1110,7 @@ export default function Home() {
   const [authLoading, setAuthLoading] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
   const [loginError, setLoginError] = useState("");
-  const [credentials, setCredentials] = useState({ email: "officer@manaksetu.gov.in", password: "ManakSetu@2026" });
+  const [credentials, setCredentials] = useState({ email: "officer@axiomora.gov.in", password: "Axiomora@2026" });
 
   const [view, setView] = useState<View>("overview");
   // Interface language. Remembered per browser; the tender itself is still read
@@ -1118,14 +1118,14 @@ export default function Home() {
   const [uiLang, setUiLang] = useState<UiLang>("en");
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("manaksetu_ui_lang") as UiLang | null;
+      const saved = window.localStorage.getItem("axiomora_ui_lang") as UiLang | null;
       if (saved && UI_LANGS.some(l => l.code === saved)) setUiLang(saved);
     } catch { /* private window: English is a fine default */ }
   }, []);
   const t = (key: string) => T[uiLang][key] ?? T.en[key] ?? key;
   const chooseLang = (code: UiLang) => {
     setUiLang(code);
-    try { window.localStorage.setItem("manaksetu_ui_lang", code); } catch { /* ignore */ }
+    try { window.localStorage.setItem("axiomora_ui_lang", code); } catch { /* ignore */ }
   };
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [toast, setToast] = useState("");
@@ -1362,7 +1362,7 @@ export default function Home() {
           <span className="offline-ico"><PlugZap size={26} /></span>
           <h2>The analysis service is not running</h2>
           <p>
-            This is the ManakSetu dashboard. Everything it shows comes from an
+            This is the Axiomora dashboard. Everything it shows comes from an
             API that does the retrieval, runs the local AI and holds the
             catalogue of {"2,914"} Indian Standards — and that service cannot be
             reached right now.
@@ -1390,7 +1390,7 @@ export default function Home() {
       <main className="login">
         <section className="login-art">
           <div>
-            <p className="eyebrow" style={{ color: "#e3a882" }}>ManakSetu</p>
+            <p className="eyebrow" style={{ color: "#e3a882" }}>Axiomora</p>
             <h2 className="mt-4">The right standards,<br />backed by evidence.</h2>
             <p>Describe what you are buying. We find the Indian Standards that apply, show you where each one came from, and leave the final call to you.</p>
           </div>
@@ -1668,7 +1668,7 @@ export default function Home() {
               )}
 
               <div className="footstrip">
-                <span className="hand-note">ManakSetu</span>
+                <span className="hand-note">Axiomora</span>
                 <span><Globe2 size={15} /> {t("footLang")}</span>
                 <span><LockKeyhole size={15} /> {t("footLocal")}</span>
                 <span><ShieldCheck size={15} /> {t("footZero")}</span>

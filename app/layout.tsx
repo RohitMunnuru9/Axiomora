@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ManakSetu — Verified Standards Intelligence",
+  title: "Axiomora — Verified Standards Intelligence",
   description: "Find the Indian Standards that apply to your tender, with the evidence behind every result.",
 };
 

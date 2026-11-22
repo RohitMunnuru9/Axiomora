@@ -1,12 +1,12 @@
 <a id="readme-top"></a>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B3D91,100:FF9933&height=220&section=header&text=Axiomora%20AI&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=The%20right%20Indian%20Standards%20for%20every%20public%20tender&descAlignY=58&descSize=18" width="100%" alt="Axiomora AI"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B3D91,100:FF9933&height=220&section=header&text=Axiomora&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=The%20right%20Indian%20Standards%20for%20every%20public%20tender&descAlignY=58&descSize=18" width="100%" alt="Axiomora"/>
 </p>
 
 <div align="center">
 
-# Axiomora AI
+# Axiomora
 
 **Find the Indian Standards (IS) that apply to a public-procurement tender, and see the evidence behind every result. The model never invents a standard number.**
 
@@ -60,7 +60,7 @@
 
 ## 🎯 About
 
-**Axiomora AI** helps the people who write public tenders in India cite the right Indian Standards, and it shows the evidence behind every recommendation. A procurement officer describes what they need to buy, or uploads the tender document itself. Axiomora returns a ranked list of the Bureau of Indian Standards (BIS) standards that apply, each with the reasons it was chosen and the tender passages that support it.
+**Axiomora** helps the people who write public tenders in India cite the right Indian Standards, and it shows the evidence behind every recommendation. A procurement officer describes what they need to buy, or uploads the tender document itself. Axiomora returns a ranked list of the Bureau of Indian Standards (BIS) standards that apply, each with the reasons it was chosen and the tender passages that support it.
 
 Getting this right by hand is hard. There are thousands of standards, editions are revised, amended or withdrawn, and some products fall under mandatory certification through Quality Control Orders. Keyword search misses tenders that describe the same product in different words, and general-purpose chatbots confidently invent IS numbers that look real.
 
@@ -89,7 +89,7 @@ When procurement officers in Indian government departments and public-sector bod
 
 ### The solution
 
-Axiomora AI is an explainable, human-in-the-loop recommendation system for tenders. You give it a tender description or upload a tender document, and it:
+Axiomora is an explainable, human-in-the-loop recommendation system for tenders. You give it a tender description or upload a tender document, and it:
 
 1. extracts the text, using OCR for scanned pages, and pulls out structured requirements (product, quantity, intended use, testing, marking, warranty, and the standards the tender already cites)
 2. finds candidate standards in a **controlled catalogue** using hybrid lexical and semantic search across languages
@@ -227,7 +227,7 @@ flowchart LR
 
 **How a request flows**
 
-1. The browser calls relative `/api/v1/...` URLs. `next.config.mjs` forwards `/api/*` to `MANAKSETU_API_ORIGIN` (default `http://127.0.0.1:8000`), so one origin serves both the dashboard and the API. Setting `NEXT_PUBLIC_API_URL` overrides this when the API runs on a different host.
+1. The browser calls relative `/api/v1/...` URLs. `next.config.mjs` forwards `/api/*` to `AXIOMORA_API_ORIGIN` (default `http://127.0.0.1:8000`), so one origin serves both the dashboard and the API. Setting `NEXT_PUBLIC_API_URL` overrides this when the API runs on a different host.
 2. On startup the API creates the tables, adds a few missing columns to older SQLite files, seeds demo users and the curated catalogue, imports the BIS harvest (computing embeddings for new records), and warms the Ollama model in a background thread.
 3. `POST /tenders/analyse` (or the upload variant) runs this chain: language detection → requirement extraction → hybrid retrieval → graph expansion → QCO and currency checks → scorecard and at-a-glance summary. It then saves the recommendations and an audit entry.
 4. The dashboard fetches the LLM briefing in a **separate** request (`GET /tenders/{id}/briefing`). A slow or missing model therefore never delays the results.
@@ -238,7 +238,7 @@ flowchart LR
 <summary><b>📂 Full project tree</b></summary>
 
 ```text
-manaksetu/
+axiomora/
 ├── app/                              # Next.js App Router frontend
 │   ├── page.tsx                      # Main dashboard (views, i18n strings, network graph, analysis UI)
 │   ├── layout.tsx                    # Root layout and fonts
@@ -296,9 +296,6 @@ manaksetu/
 
 ## 🚀 Getting Started
 
-> [!NOTE]
-> The codebase, environment variables and the app's own UI still use the original name `manaksetu`/ManakSetu.
-
 ### Prerequisites
 
 | Requirement | Needed for | Notes |
@@ -328,7 +325,7 @@ cd backend
 ```
 
 > [!IMPORTANT]
-> Run the API from inside `backend/`. Settings are read from `.env` in the current directory, and the default SQLite file (`./manaksetu.db`) is created there.
+> Run the API from inside `backend/`. Settings are read from `.env` in the current directory, and the default SQLite file (`./axiomora.db`) is created there.
 
 ### 2. Frontend
 
@@ -363,7 +360,7 @@ The script expects `backend/.venv` to exist already. It then:
 
 | Flag | Effect |
 |---|---|
-| `-Fresh` | Delete `.next` and `backend/manaksetu.db` before starting |
+| `-Fresh` | Delete `.next` and `backend/axiomora.db` before starting |
 | `-SkipModel` | Don't start Ollama |
 | `-SkipWeb` | Start only the API, leaving port 3000 free |
 | `-Public` | Also open Cloudflare quick tunnels (needs `cloudflared`) |
@@ -381,7 +378,7 @@ docker compose --profile ai --profile graph up --build
 This starts PostgreSQL (`pgvector/pgvector:pg16`), the API on `:8000` and the dashboard on `:3000`. The `ai` profile adds an `ollama` container. The `graph` profile adds Neo4j Community, but the application code does not use Neo4j yet; the graph currently lives in PostgreSQL or SQLite tables.
 
 > [!NOTE]
-> The dashboard proxies `/api/*` to `MANAKSETU_API_ORIGIN`, which defaults to `http://127.0.0.1:8000`. Next.js resolves that rewrite, and any `NEXT_PUBLIC_*` value, at **build** time. If the containerised dashboard cannot reach the API, check that the frontend image was built with an API origin it can actually reach.
+> The dashboard proxies `/api/*` to `AXIOMORA_API_ORIGIN`, which defaults to `http://127.0.0.1:8000`. Next.js resolves that rewrite, and any `NEXT_PUBLIC_*` value, at **build** time. If the containerised dashboard cannot reach the API, check that the frontend image was built with an API origin it can actually reach.
 
 ### Environment variables
 
@@ -414,7 +411,7 @@ OLLAMA_TIMEOUT_SECONDS=120
 | Variable | Default | Purpose |
 |---|---|---|
 | `ENVIRONMENT` | `development` | Any value other than `development`, `dev`, `local` or `test` makes the API refuse to start without a valid `JWT_SECRET`. |
-| `DATABASE_URL` | `sqlite:///./manaksetu.db` | SQLAlchemy URL (SQLite or `postgresql+psycopg://…`). |
+| `DATABASE_URL` | `sqlite:///./axiomora.db` | SQLAlchemy URL (SQLite or `postgresql+psycopg://…`). |
 | `JWT_SECRET` | *(none)* | Must be at least 32 characters and not a known placeholder. If unset in development, a random secret is generated each start, so sessions end on restart. |
 | `JWT_ALGORITHM` | `HS256` | JWT signing algorithm. |
 | `ACCESS_TOKEN_MINUTES` | `60` | Token lifetime. |
@@ -431,15 +428,15 @@ OLLAMA_TIMEOUT_SECONDS=120
 | `OLLAMA_KEEP_ALIVE` | `30m` | How long Ollama keeps the model loaded. |
 | `OLLAMA_WARM_ON_STARTUP` | `true` | Preloads the model in a background thread. |
 | `TESSERACT_CMD` | *(auto)* | Explicit path to the Tesseract binary. Otherwise the API checks `PATH` and common install locations. |
-| `MANAKSETU_MODEL_CACHE` | `backend/.model-cache` | Where the embedding model is cached. |
+| `AXIOMORA_MODEL_CACHE` | `backend/.model-cache` | Where the embedding model is cached. |
 
 **Frontend**
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_API_URL` | `/api/v1` | Absolute API base URL for split deployments (must be `https` when the dashboard is served over `https`). |
-| `MANAKSETU_API_ORIGIN` | `http://127.0.0.1:8000` | Target of the `/api/*` rewrite. |
-| `MANAKSETU_DIST_DIR` | `.next` | Alternative build directory, so you can run a verification build without disturbing a running dev server. |
+| `AXIOMORA_API_ORIGIN` | `http://127.0.0.1:8000` | Target of the `/api/*` rewrite. |
+| `AXIOMORA_DIST_DIR` | `.next` | Alternative build directory, so you can run a verification build without disturbing a running dev server. |
 
 </details>
 
@@ -451,8 +448,8 @@ With `SEED_DEMO_USERS=true`, three local demo accounts are seeded, all sharing t
 
 | Email | Role | Permissions |
 |---|---|---|
-| `officer@manaksetu.gov.in` | `procurement_officer` | read, create tenders, review, export, audit |
-| `expert@manaksetu.gov.in` | `standards_expert` | read, review, export, audit, **verify standards** |
+| `officer@axiomora.gov.in` | `procurement_officer` | read, create tenders, review, export, audit |
+| `expert@axiomora.gov.in` | `standards_expert` | read, review, export, audit, **verify standards** |
 | `supplier@example.in` | `supplier` | read only; review, export and audit return **403** |
 
 The dashboard signs in automatically as the demo officer if those accounts exist. You can switch roles from the profile chip.
@@ -571,7 +568,7 @@ The suite has 10 modules (`backend/tests/`) covering:
 To check the frontend production build without overwriting a running dev server's `.next`:
 
 ```bash
-MANAKSETU_DIST_DIR=.next-verify npm run build
+AXIOMORA_DIST_DIR=.next-verify npm run build
 ```
 
 ## 🚢 Deployment

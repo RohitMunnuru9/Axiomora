@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 # Cache the ONNX weights beside the application rather than in the system temp
 # directory, which Windows may clear between sessions and would force a
 # re-download immediately before a demonstration.
-MODEL_CACHE_DIR = Path(os.environ.get("MANAKSETU_MODEL_CACHE", Path(__file__).resolve().parents[2] / ".model-cache"))
+MODEL_CACHE_DIR = Path(os.environ.get("AXIOMORA_MODEL_CACHE", Path(__file__).resolve().parents[2] / ".model-cache"))
 
 # Preference order: a multilingual model lets a Hindi or Telugu query match an
 # English catalogue title. The English-only model is a smaller fallback.

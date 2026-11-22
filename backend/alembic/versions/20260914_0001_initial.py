@@ -1,4 +1,4 @@
-"""Initial ManakSetu schema.
+"""Initial Axiomora schema.
 
 Revision ID: 20260914_0001
 """

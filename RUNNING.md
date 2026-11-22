@@ -1,4 +1,4 @@
-# Running ManakSetu locally
+# Running Axiomora locally
 
 Everything runs on your own machine. No API keys, no cloud account, no paid
 service — the language model and the embedding model both run locally, which is
@@ -105,11 +105,11 @@ is seconds.
 ## 4. Signing in
 
 Sign-in is automatic — the dashboard opens straight into the officer's
-workspace. Both demonstration accounts use the password `ManakSetu@2026`:
+workspace. Both demonstration accounts use the password `Axiomora@2026`:
 
 | Account | Role | Purpose |
 |---|---|---|
-| `officer@manaksetu.gov.in` | Procurement officer | Full access |
+| `officer@axiomora.gov.in` | Procurement officer | Full access |
 | `supplier@example.in` | Supplier | Restricted — review, export and audit are refused by the API, not merely hidden |
 
 The profile chip in the top right switches between them.
@@ -151,12 +151,12 @@ backend/.venv/Scripts/python.exe -m pytest backend
 server, build into a separate directory:
 
 ```powershell
-$env:MANAKSETU_DIST_DIR=".next-verify"; npm run build
+$env:AXIOMORA_DIST_DIR=".next-verify"; npm run build
 ```
 
 > Never run `npm run build` while the dev server is running against the same
 > directory. It corrupts `.next` and the running site starts returning 500s
-> until you clear it and restart. That is what `MANAKSETU_DIST_DIR` is for.
+> until you clear it and restart. That is what `AXIOMORA_DIST_DIR` is for.
 
 ---
 

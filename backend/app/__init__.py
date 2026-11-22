@@ -1,1 +1,1 @@
-"""ManakSetu backend package."""
+"""Axiomora backend package."""

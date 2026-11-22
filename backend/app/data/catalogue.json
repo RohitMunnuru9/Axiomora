@@ -1,6 +1,6 @@
 {
   "_README": [
-    "ManakSetu controlled standards catalogue.",
+    "Axiomora controlled standards catalogue.",
     "",
     "VERIFICATION RULE: a record may only carry verification_status 'verified' when",
     "standard_number, official_title, official_source_url, source_organisation and",

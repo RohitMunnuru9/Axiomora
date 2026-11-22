@@ -33,7 +33,7 @@ HEADERS = {
     "Content-Type": "application/json",
     "Accept": "application/json",
     # Identify honestly; this is the public catalogue and a polite crawl.
-    "User-Agent": "ManakSetu-catalogue-import/1.0 (SIH26108 research prototype)",
+    "User-Agent": "Axiomora-catalogue-import/1.0 (research prototype)",
 }
 
 

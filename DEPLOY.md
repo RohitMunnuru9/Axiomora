@@ -1,4 +1,4 @@
-# Deploying ManakSetu
+# Deploying Axiomora
 
 The dashboard deploys to Vercel. The analysis service does not, and cannot —
 this document explains why, and gives the two working arrangements.

@@ -1,5 +1,5 @@
 <#
-    ManakSetu demonstration launcher.
+    Axiomora demonstration launcher.
 
     Starts everything in the right order and refuses to report success until each
     service actually answers. It exists because every failure during development
@@ -52,7 +52,7 @@ function Start-Tunnel($port, $label) {
         Write-Warn "cloudflared not found. Install it with: winget install Cloudflare.cloudflared"
         return $null
     }
-    $log = Join-Path $env:TEMP "manaksetu-tunnel-$port.log"
+    $log = Join-Path $env:TEMP "axiomora-tunnel-$port.log"
     Remove-Item $log -ErrorAction SilentlyContinue
     Start-Process -FilePath $exe -ArgumentList "tunnel","--url","http://localhost:$port","--no-autoupdate" `
         -RedirectStandardError $log -WindowStyle Hidden
@@ -126,7 +126,7 @@ Write-Ok $(if ($SkipWeb) { "port 8000 free (left 3000 alone)" } else { "ports 30
 if ($Fresh) {
     Write-Step "Fresh start requested"
     Remove-Item (Join-Path $root ".next") -Recurse -Force -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $root "backend\manaksetu.db") -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $root "backend\axiomora.db") -Force -ErrorAction SilentlyContinue
     Write-Ok "cleared .next cache and database"
 }
 
@@ -195,8 +195,8 @@ if ($apiUp -and $webUp) {
     Write-Host "  Dashboard   http://localhost:3000" -ForegroundColor White
     Write-Host "  API docs    http://localhost:8000/docs" -ForegroundColor White
     Write-Host ""
-    Write-Host "  Officer     officer@manaksetu.gov.in / ManakSetu@2026" -ForegroundColor White
-    Write-Host "  Supplier    supplier@example.in     / ManakSetu@2026   (restricted, for the access-control case)" -ForegroundColor White
+    Write-Host "  Officer     officer@axiomora.gov.in / Axiomora@2026" -ForegroundColor White
+    Write-Host "  Supplier    supplier@example.in    / Axiomora@2026    (restricted, for the access-control case)" -ForegroundColor White
     Write-Host ""
     if ($script:PublicWeb) {
         Write-Host ""

@@ -27,7 +27,7 @@ def record_label(standard) -> str:
 
 def report_payload(tender: Tender, recommendations: list[Recommendation]) -> dict:
     return {
-        "report_type": "ManakSetu recommendation review",
+        "report_type": "Axiomora recommendation review",
         "tender": {"reference": tender.reference, "title": tender.title, "status": tender.status},
         "safety_notice": "Human review required. Demo or unverified records must not be cited in a tender.",
         "recommendations": [
@@ -56,7 +56,7 @@ def build_pdf(tender: Tender, recommendations: list[Recommendation]) -> bytes:
     stream = BytesIO()
     doc = SimpleDocTemplate(stream, pagesize=A4, rightMargin=18 * mm, leftMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm)
     styles = getSampleStyleSheet()
-    story = [Paragraph("ManakSetu AI", styles["Title"]), Paragraph("Standards Recommendation Review", styles["Heading2"]), Spacer(1, 5 * mm)]
+    story = [Paragraph("Axiomora", styles["Title"]), Paragraph("Standards Recommendation Review", styles["Heading2"]), Spacer(1, 5 * mm)]
     story += [Paragraph(f"<b>Reference:</b> {tender.reference}", styles["BodyText"]), Paragraph(f"<b>Tender:</b> {tender.title}", styles["BodyText"]), Spacer(1, 4 * mm)]
     warning = Paragraph("HUMAN REVIEW REQUIRED — Demo or unverified records must not be cited in a tender.", styles["BodyText"])
     warning_table = Table([[warning]], colWidths=[170 * mm])
@@ -72,7 +72,7 @@ def build_pdf(tender: Tender, recommendations: list[Recommendation]) -> bytes:
 def build_docx(tender: Tender, recommendations: list[Recommendation]) -> bytes:
     stream = BytesIO()
     document = Document()
-    document.add_heading("ManakSetu AI", 0)
+    document.add_heading("Axiomora", 0)
     document.add_heading("Standards Recommendation Review", level=1)
     document.add_paragraph(f"Reference: {tender.reference}")
     document.add_paragraph(f"Tender: {tender.title}")

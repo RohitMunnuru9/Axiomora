@@ -94,7 +94,7 @@ export const PERMISSIONS = {
 // no CORS. NEXT_PUBLIC_API_URL still overrides it for a split deployment where
 // the API genuinely lives on another origin.
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api/v1";
-const TOKEN_KEY = "manaksetu_access_token";
+const TOKEN_KEY = "axiomora_access_token";
 
 const getToken = () => typeof window === "undefined" ? null : window.localStorage.getItem(TOKEN_KEY);
 const authHeaders = (): Record<string, string> => getToken() ? { Authorization: `Bearer ${getToken()}` } : {};
@@ -167,7 +167,7 @@ export async function downloadReport(tenderId: number, format: "json" | "pdf" | 
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `${response.headers.get("Content-Disposition")?.match(/filename="?([^";]+)"?/)?.[1] ?? `ManakSetu-report.${format}`}`;
+  anchor.download = `${response.headers.get("Content-Disposition")?.match(/filename="?([^";]+)"?/)?.[1] ?? `Axiomora-report.${format}`}`;
   anchor.click();
   URL.revokeObjectURL(url);
 }
