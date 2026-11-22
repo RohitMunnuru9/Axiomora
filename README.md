@@ -27,9 +27,9 @@
   <img src="https://img.shields.io/badge/pytest-8.3-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 8.3"/>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/github/last-commit/RohitMunnuru9/manaksetu?style=for-the-badge&color=FF9933" alt="Last commit"/>
-  <img src="https://img.shields.io/github/repo-size/RohitMunnuru9/manaksetu?style=for-the-badge&color=0B3D91" alt="Repo size"/>
-  <img src="https://img.shields.io/github/stars/RohitMunnuru9/manaksetu?style=for-the-badge&color=1E88E5" alt="Stars"/>
+  <img src="https://img.shields.io/github/last-commit/RohitMunnuru9/Axiomora?style=for-the-badge&color=FF9933" alt="Last commit"/>
+  <img src="https://img.shields.io/github/repo-size/RohitMunnuru9/Axiomora?style=for-the-badge&color=0B3D91" alt="Repo size"/>
+  <img src="https://img.shields.io/github/stars/RohitMunnuru9/Axiomora?style=for-the-badge&color=1E88E5" alt="Stars"/>
 </p>
 
 <p align="center">
