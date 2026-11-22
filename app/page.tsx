@@ -1447,7 +1447,7 @@ export default function Home() {
     <div className="app">
       <header className="topnav">
         <div className="topnav-brand">
-          <h1>Manak<em>Setu</em></h1>
+          <h1>Axio<em>mora</em></h1>
           <small>Verified standards intelligence</small>
         </div>
         <nav className="topnav-links" aria-label="Main">
